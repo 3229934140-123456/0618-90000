@@ -1,0 +1,112 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  font-family: "PingFang SC", "Microsoft YaHei", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  line-height: 1.6;
+  font-weight: 400;
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  background-color: #FAF8F5;
+  color: #333;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: #FAF8F5;
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-primary-500 hover:bg-primary-600 text-white font-medium rounded-full px-6 py-2.5 transition-all duration-200 active:scale-95 shadow-warm hover:shadow-warm-lg;
+  }
+
+  .btn-secondary {
+    @apply bg-secondary-500 hover:bg-secondary-600 text-white font-medium rounded-full px-6 py-2.5 transition-all duration-200 active:scale-95;
+  }
+
+  .btn-outline {
+    @apply border-2 border-primary-500 text-primary-500 hover:bg-primary-50 font-medium rounded-full px-6 py-2 transition-all duration-200 active:scale-95;
+  }
+
+  .btn-ghost {
+    @apply text-gray-600 hover:text-primary-500 hover:bg-primary-50 font-medium rounded-full px-4 py-2 transition-all duration-200;
+  }
+
+  .card {
+    @apply bg-white rounded-2xl shadow-soft overflow-hidden transition-all duration-300 hover:shadow-soft-lg;
+  }
+
+  .input-base {
+    @apply w-full px-4 py-3 border border-warm-200 rounded-xl focus:outline-none focus:border-primary-400 focus:ring-2 focus:ring-primary-100 transition-all duration-200 bg-white;
+  }
+
+  .badge {
+    @apply inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium;
+  }
+
+  .badge-primary {
+    @apply badge bg-primary-100 text-primary-700;
+  }
+
+  .badge-secondary {
+    @apply badge bg-secondary-100 text-secondary-700;
+  }
+
+  .badge-warm {
+    @apply badge bg-warm-100 text-warm-700;
+  }
+
+  .gradient-primary {
+    background: linear-gradient(135deg, #FF7A45 0%, #FF9566 100%);
+  }
+
+  .gradient-secondary {
+    background: linear-gradient(135deg, #4ECDC4 0%, #7EE0D9 100%);
+  }
+
+  .text-gradient {
+    background: linear-gradient(135deg, #FF7A45 0%, #F0602A 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+}
+
+/* 滚动条美化 */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #D9C9B5;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #C4AF96;
+}
+
+/* 图片加载占位 */
+.img-placeholder {
+  background: linear-gradient(110deg, #F5F0E8 8%, #FAF8F5 18%, #F5F0E8 33%);
+  background-size: 200% 100%;
+  animation: shine 1.5s linear infinite;
+}
+
+@keyframes shine {
+  to {
+    background-position-x: -200%;
+  }
+}
